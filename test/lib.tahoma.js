@@ -230,4 +230,62 @@ describe('lib/tahoma', () => {
             expect(tahoma.isEventFetchRequest('setup/gateways')).to.equal(false);
         });
     });
+
+    describe('bearer token in logs', () => {
+        const token = 'secret-bearer-token-1234';
+
+        function allLogLines() {
+            return ['debug', 'info', 'warn', 'error'].flatMap(level =>
+                context.log[level].getCalls().map(call => call.args.join(' ')),
+            );
+        }
+
+        function respondWith(error, response, body) {
+            const reply = (params, callback) => callback(error, response, body);
+            tahoma.baseRequest = { post: sinon.stub().callsFake(reply), get: sinon.stub().callsFake(reply) };
+        }
+
+        it('does not log the token of a successful token request', () => {
+            respondWith(null, { statusCode: 200 }, { token });
+            tahoma.sendInternalRequest('GET', 'config/1234-5678-9012/local/tokens/generate', {}, sinon.stub(), false);
+
+            respondWith(null, { statusCode: 200 }, {});
+            tahoma.sendInternalRequest(
+                'POST',
+                'config/1234-5678-9012/local/tokens',
+                { label: 'Toto token', token, scope: 'devmode' },
+                sinon.stub(),
+                false,
+            );
+
+            expect(allLogLines().join('\n')).not.to.include(token);
+        });
+
+        it('does not log the request headers of a failed request', () => {
+            const response = {
+                statusCode: 500,
+                statusMessage: 'Internal Server Error',
+                request: { headers: { Authorization: `Bearer ${token}` } },
+            };
+            respondWith(null, response, { error: 'failed' });
+            tahoma.sendInternalRequest('GET', 'setup/gateways', {}, sinon.stub(), false);
+
+            const lines = allLogLines().join('\n');
+            expect(lines).not.to.include(token);
+            expect(lines).to.include('Response: 500 Internal Server Error');
+        });
+
+        it('does not log the stored token when using it', () => {
+            tahoma = new Tahoma('user', 'pass', 'https://example.com/', 'https://box/', {}, {}, context);
+            context.config.bearer_token = token;
+            context.getForeignObject = sinon.stub();
+            sinon.stub(tahoma, 'scheduleGatewayUpdate');
+            sinon.stub(tahoma, 'getSetup');
+
+            tahoma.login(sinon.stub());
+            tahoma.clearBearerToken();
+
+            expect(allLogLines().join('\n')).not.to.include(token);
+        });
+    });
 });
