@@ -1,7 +1,7 @@
 /* eslint-disable no-async-promise-executor */
 const path = require("path");
 const { tests } = require("@iobroker/testing");
-const Tail = require("always-tail");
+const { startMockServer } = require("./tahoma-mock/server");
 
 function delay (t, val) {
     return new Promise(function (resolve) {
@@ -20,11 +20,6 @@ function readMockData () {
     } catch (error) {
         console.error("Could not read mock service file");
     }
-}
-
-function monitorMockLogs (callback) {
-    const tail = new Tail("tahoma-mock.log");
-    tail.on("line", callback);
 }
 
 function findStateByDeviceName (mockData, deviceName, stateName) {
@@ -51,6 +46,16 @@ tests.integration(path.join(__dirname, ".."), {
     defineAdditionalTests ({ suite }) {
         suite("Adapter core tests", (getHarness) => {
             describe("Adapter core functions", () => {
+                let mockServer;
+
+                before(async () => {
+                    mockServer = await startMockServer();
+                });
+
+                after(async () => {
+                    await mockServer.close();
+                });
+
                 it("should read correct values from Ventcube mock", () => {
                     return new Promise(async (resolve, reject) => {
                         const harness = getHarness();
@@ -116,7 +121,7 @@ tests.integration(path.join(__dirname, ".."), {
 
                                 await delay(5000); // Give adapter time to fully start
 
-                                monitorMockLogs(line => {
+                                mockServer.on("request", line => {
                                     if ((line.includes("Blind_1_Somfy_RS_100_IO_Smoove_Uno.states.core:TargetClosureState")) && (line.includes("/exec/apply/highPriority"))) resolve();
                                 });
 
