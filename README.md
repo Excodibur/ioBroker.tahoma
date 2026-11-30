@@ -105,7 +105,7 @@ These states contain current status of the devices as follows. Some of the state
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.13.0 (2026-11-30)
 - (Breaking) Adapter requires admin >= 7.6.20 now
 - Removed the outdated admin UI files. The settings were already shown with jsonConfig
 - Local API token and gateway PIN are now protected from other adapters (`protectedNative`)
@@ -136,15 +136,6 @@ These states contain current status of the devices as follows. Some of the state
 
 ### 0.10.3 (2024-01-29)
 - Fixed: Some crashed caused by event-updates were fixed with a workaround.
-
-### 0.10.2 (2023-03-25)
-- Fixed: Improved core:MovingState. Should reflect moving blinds correctly now.
-
-### 0.10.1 (2023-01-23)
-- Fixed: Clear bearer token, if connection to local API fails, so new one can be fetched.
-
-### 0.10.0 (2023-01-03)
-- Fixed warnings about _Failed getting execution state_ when using the local API.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
