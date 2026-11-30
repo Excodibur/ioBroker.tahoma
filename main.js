@@ -80,7 +80,17 @@ function startAdapter(options) {
         }
     });
 
-    adapter.on('ready', function () {
+    adapter.on('ready', async function () {
+        try {
+            if (await migrateEncryptedNative()) {
+                adapter.log.info('[START] Encrypted the stored local API token and gateway PIN, restarting adapter');
+                adapter.restart();
+                return;
+            }
+        } catch (e) {
+            adapter.log.warn(`[START] Could not encrypt the stored local API token and gateway PIN: ${e}`);
+        }
+
         if (!adapter.config.username) {
             adapter.log.warn('[START] Username not set');
         } else if (!adapter.config.password) {
@@ -92,6 +102,36 @@ function startAdapter(options) {
     });
 
     return adapter;
+}
+
+// Up to 0.12.0 the local API token and the gateway PIN were stored in plain text. Since they are
+// listed in encryptedNative now, js-controller "decrypts" such plain values into garbage.
+// Values that still look like plain text are encrypted once. Returns true if the instance object was changed.
+const plainTextPatterns = {
+    bearer_token: /^[0-9a-f]+$/i,
+    gatewaypin: /^\d{4}-\d{4}-\d{4}$/,
+};
+
+async function migrateEncryptedNative() {
+    const id = `system.adapter.${adapter.namespace}`;
+    const obj = await adapter.getForeignObjectAsync(id);
+    if (!obj || !obj.native) {
+        return false;
+    }
+
+    let changed = false;
+    for (const [key, pattern] of Object.entries(plainTextPatterns)) {
+        const value = obj.native[key];
+        if (typeof value === 'string' && pattern.test(value)) {
+            obj.native[key] = adapter.encrypt(value);
+            changed = true;
+        }
+    }
+
+    if (changed) {
+        await adapter.setForeignObjectAsync(id, obj);
+    }
+    return changed;
 }
 
 function main() {

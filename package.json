@@ -65,7 +65,7 @@
     "mockserver": "rm tahoma-mock.log 2>/dev/null || node test/tahoma-mock/server.js 2>&1 | tee -a tahoma-mock.log",
     "test:package": "mocha test/package --exit",
     "test:unit": "mocha test/unit --exit",
-    "test:lib": "mocha test/lib.tahoma.js --exit",
+    "test:lib": "mocha test/lib.tahoma.js test/main.migration.js --exit",
     "test:integration": "mocha test/integration --exit",
     "test:integration:complete": "npm run test:integration:mock && npm run test:integration",
     "test:integration:mock": "npm run mockserver &",

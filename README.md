@@ -109,6 +109,8 @@ These states contain current status of the devices as follows. Some of the state
 - (Breaking) Adapter requires admin >= 7.6.20 now
 - Removed the outdated admin UI files. The settings were already shown with jsonConfig
 - Local API token and gateway PIN are now protected from other adapters (`protectedNative`)
+- Local API token and gateway PIN are now stored encrypted. Existing values are encrypted on the first start
+- Fixed: The local API token was written to the log
 
 ### 0.12.0 (2026-10-29)
 - (Breaking) Adapter requires js-controller >= 6.0.11 and admin >= 7.6.17 now
