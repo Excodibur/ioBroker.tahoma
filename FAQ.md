@@ -83,3 +83,13 @@ However, there are **severe risks** coming with it:
   * Updates might undo everything you changed manually
   * Updates might not work at all, or break your box
   * Updates might render this jailbreak-scenario impossible at some point
+
+### Option D: [Experimental] Talk io-homecontrol directly with your own radio hardware
+Somfy IO devices use the _io-homecontrol_ radio protocol. The open-source project [iown-homecontrol](https://github.com/Velocet/iown-homecontrol) reverse-engineers this protocol, documents it and works on a firmware for cheap ESP32-based LoRa32 boards (e.g. HelTec/LilyGo), so devices could be controlled without any Somfy gateway or cloud.
+* First real tests look very promising:
+  * Everything stays local, without any Somfy cloud involved.
+  * There are no rate limits like the ones the local API of the Tahoma box enforces.
+  * The hardware is much cheaper than a Tahoma box.
+  * The identity of an existing Tahoma installation can be duplicated, so both can run in parallel. This makes switching over much more seamless.
+* The protocol is largely documented already, but the library and firmware are still work in progress, so expect some tinkering.
+* It is not related to this adapter and there is no ioBroker integration for it yet.
