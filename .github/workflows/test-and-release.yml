@@ -24,55 +24,14 @@ jobs:
         if: contains(github.event.head_commit.message, '[skip ci]') == false
 
         runs-on: ubuntu-latest
-        strategy:
-            matrix:
-                node-version: [22.x, 24.x, 26.x]
 
         steps:
-            - uses: actions/checkout@v7
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7
+            - uses: ioBroker/testing-action-check@v2
               with:
-                  node-version: ${{ matrix.node-version }}
+                  node-version: "24.x"
+                  lint: true
 
-            - name: Install dependencies
-              run: npm ci
-
-            - name: Lint source code
-              run: npm run lint
-
-            - name: Test package files
-              run: npm run test:package
-
-    # ===================
-
-    # Runs unit tests on all supported node versions and OSes
-    unit-tests:
-        if: contains(github.event.head_commit.message, '[skip ci]') == false
-
-        needs: [check-and-lint]
-
-        runs-on: ${{ matrix.os }}
-        strategy:
-            matrix:
-                node-version: [22.x, 24.x, 26.x]
-                os: [ubuntu-latest]
-
-        steps:
-            - uses: actions/checkout@v7
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7
-              with:
-                  node-version: ${{ matrix.node-version }}
-
-            - name: Install dependencies
-              run: npm ci
-
-            - name: Run component tests
-              run: npm run test:lib
-              env:
-                  CI: true
-                  
+    # Runs unit and integration tests on all supported node versions and OSes
     adapter-tests:
         if: contains(github.event.head_commit.message, '[skip ci]') == false
 
@@ -85,28 +44,12 @@ jobs:
                 os: [ubuntu-latest, windows-latest, macos-latest]
 
         steps:
-            - uses: actions/checkout@v7
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7
+            - uses: ioBroker/testing-action-adapter@v1
               with:
                   node-version: ${{ matrix.node-version }}
-
-            - name: Install dependencies
-              run: npm ci
-              
-            - name: Run integration tests
-              # The mock server scripts rely on POSIX shell syntax, so Git Bash is used on Windows,
-              # both for this step and for the npm scripts it starts (npm defaults to cmd.exe there)
-              shell: bash
-              run: |
-                  if [ "$RUNNER_OS" = "Windows" ]; then
-                      npm config set script-shell "$(cygpath -w "$(command -v bash)")"
-                  fi
-                  npm run test:integration:complete
-              env:
-                  CI: true
-
-    # ===================
+                  os: ${{ matrix.os }}
+                  unit-test-check-pattern: "test:lib"
+                  unit-test-command: "npm run test:lib"
 
     # Deploys the final package to NPM
     deploy:
@@ -116,7 +59,7 @@ jobs:
             github.event_name == 'push' &&
             startsWith(github.ref, 'refs/tags/v')
 
-        needs: [unit-tests, adapter-tests]
+        needs: [adapter-tests]
 
         # id-token is required for npm trusted publishing (OIDC), contents for creating the Github release
         permissions:
@@ -124,48 +67,11 @@ jobs:
             id-token: write
 
         runs-on: ubuntu-latest
-        strategy:
-            matrix:
-                # trusted publishing requires npm >= 11.5.1, which ships with Node.js 24
-                node-version: [24.x]
 
         steps:
-            - uses: actions/checkout@v7
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v7
-              with:
-                  node-version: ${{ matrix.node-version }}
-                  registry-url: https://registry.npmjs.org
-
-            - name: Extract the version and commit body from the tag
-              id: extract_release
-              # The body may be multiline, therefore it is written with a delimiter
-              run: |
-                  VERSION="${{ github.ref }}"
-                  VERSION=${VERSION##*/v}
-                  echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
-                  {
-                      echo "BODY<<EOF_RELEASE_BODY"
-                      git show -s --format=%b
-                      echo "EOF_RELEASE_BODY"
-                  } >> "$GITHUB_OUTPUT"
-
-            - name: Install dependencies
-              run: npm ci
-
-            # Uses npm trusted publishing, no NPM_TOKEN needed.
+            # Uses npm trusted publishing, as no npm-token is given.
             # Requires a trusted publisher for this repository and workflow on npmjs.com
-            - name: Publish package to npm
-              run: npm publish
-
-            - name: Create Github Release
-              uses: actions/create-release@v1
-              env:
-                GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            - uses: ioBroker/testing-action-deploy@v1
               with:
-                tag_name: ${{ github.ref }}
-                release_name: Release v${{ steps.extract_release.outputs.VERSION }}
-                draft: false
-                # Prerelease versions create prereleases on Github
-                prerelease: ${{ contains(steps.extract_release.outputs.VERSION, '-') }}
-                body: ${{ steps.extract_release.outputs.BODY }}
+                  node-version: "24.x"
+                  github-token: ${{ secrets.GITHUB_TOKEN }}

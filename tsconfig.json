@@ -1,0 +1,22 @@
+{
+    "compileOnSave": true,
+    "compilerOptions": {
+        "noEmit": true,
+        "allowJs": true,
+        // Type checking is off for now: lib/tahoma.js sets its properties through the module variable
+        // "controller" instead of "this", which results in ~50 errors that need a refactoring first.
+        "checkJs": false,
+        "module": "commonjs",
+        "moduleResolution": "node",
+        "esModuleInterop": true,
+        "resolveJsonModule": true,
+        "strict": false,
+        "noImplicitAny": false,
+        "target": "es2022",
+        "lib": ["es2022"],
+        "types": ["node", "@iobroker/types"],
+        "skipLibCheck": true
+    },
+    "include": ["main.js", "lib/**/*.js"],
+    "exclude": ["node_modules/**"]
+}

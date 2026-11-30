@@ -49,7 +49,6 @@
     "@types/proxyquire": "^1.3.31",
     "@types/sinon": "^17.0.3",
     "@types/sinon-chai": "^4.0.1",
-    "always-tail": "^0.2.0",
     "chai": "^6.3.0",
     "chai-as-promised": "^8.0.2",
     "express": "^5.1.0",
@@ -60,15 +59,20 @@
     "typescript": "^5.8.3"
   },
   "main": "main.js",
+  "files": [
+    "admin/",
+    "lib/",
+    "main.js",
+    "io-package.json",
+    "FAQ.md"
+  ],
   "scripts": {
     "release": "release-script",
-    "mockserver": "rm tahoma-mock.log 2>/dev/null || node test/tahoma-mock/server.js 2>&1 | tee -a tahoma-mock.log",
+    "mockserver": "node test/tahoma-mock/server.js",
     "test:package": "mocha test/package --exit",
     "test:unit": "mocha test/unit --exit",
     "test:lib": "mocha test/lib.tahoma.js test/main.migration.js --exit",
     "test:integration": "mocha test/integration --exit",
-    "test:integration:complete": "npm run test:integration:mock && npm run test:integration",
-    "test:integration:mock": "npm run mockserver &",
     "test": "npm run test:package && npm run test:lib",
     "lint": "eslint -c eslint.config.mjs .",
     "translate": "translate-adapter"
@@ -78,9 +82,6 @@
   },
   "readmeFilename": "README.md",
   "overrides": {
-    "always-tail": {
-      "debug": "^4.4.3"
-    },
     "@alcalzone/esbuild-register": {
       "esbuild": "^0.25.12"
     }
