@@ -10,3 +10,4 @@ gulpfile.js
 *.tgz
 eslint.config.mjs
 prettier.config.mjs
+CHANGELOG_OLD.md

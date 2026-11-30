@@ -82,7 +82,7 @@ jobs:
         strategy:
             matrix:
                 node-version: [22.x, 24.x, 26.x]
-                os: [ubuntu-latest, macos-latest]
+                os: [ubuntu-latest, windows-latest, macos-latest]
 
         steps:
             - uses: actions/checkout@v7
@@ -94,8 +94,15 @@ jobs:
             - name: Install dependencies
               run: npm ci
               
-            - name: Run integration tests on Linux/OSX env
-              run: npm run test:integration:complete
+            - name: Run integration tests
+              # The mock server scripts rely on POSIX shell syntax, so Git Bash is used on Windows,
+              # both for this step and for the npm scripts it starts (npm defaults to cmd.exe there)
+              shell: bash
+              run: |
+                  if [ "$RUNNER_OS" = "Windows" ]; then
+                      npm config set script-shell "$(cygpath -w "$(command -v bash)")"
+                  fi
+                  npm run test:integration:complete
               env:
                   CI: true
 
