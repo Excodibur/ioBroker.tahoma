@@ -132,9 +132,15 @@ describe('lib/tahoma', () => {
     });
 
     describe('connection reuse (#399)', () => {
-        it('uses keep-alive connections with an own agent pool', () => {
-            expect(tahoma.req_defaults.forever).to.equal(true);
-            expect(tahoma.req_defaults.pool).to.be.an('object');
+        it('uses keep-alive connections', () => {
+            expect(tahoma.baseRequest.agents['https:'].keepAlive).to.equal(true);
+            expect(tahoma.baseRequest.agents['http:'].keepAlive).to.equal(true);
+        });
+
+        it('accepts the self-signed certificate of the box only for the local API', () => {
+            expect(tahoma.baseRequest.agents['https:'].options.rejectUnauthorized).to.equal(true);
+            const local = new Tahoma('user', 'pass', 'https://example.com/', 'https://box/', {}, {}, context);
+            expect(local.createLocalClient('token').agents['https:'].options.rejectUnauthorized).to.equal(false);
         });
     });
 

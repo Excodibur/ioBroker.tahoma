@@ -31,8 +31,7 @@
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
-    "@strathcole/iob-lib": "^0.1.0",
-    "request": "^2.88.0"
+    "@strathcole/iob-lib": "^0.1.0"
   },
   "devDependencies": {
     "@alcalzone/release-script": "^5.2.1",
@@ -71,7 +70,7 @@
     "mockserver": "node test/tahoma-mock/server.js",
     "test:package": "mocha test/package --exit",
     "test:unit": "mocha test/unit --exit",
-    "test:lib": "mocha test/lib.tahoma.js test/main.migration.js --exit",
+    "test:lib": "mocha test/lib.tahoma.js test/lib.httpClient.js test/main.migration.js --exit",
     "test:integration": "mocha test/integration --exit",
     "test": "npm run test:package && npm run test:lib",
     "lint": "eslint -c eslint.config.mjs .",
