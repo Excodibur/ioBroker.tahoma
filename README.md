@@ -111,6 +111,7 @@ These states contain current status of the devices as follows. Some of the state
 - Local API token and gateway PIN are now protected from other adapters (`protectedNative`)
 - Local API token and gateway PIN are now stored encrypted. Existing values are encrypted on the first start
 - Fixed: The local API token was written to the log
+- Replaced the deprecated `request` package with Node.js' own HTTP client
 
 ### 0.12.0 (2026-10-29)
 - (Breaking) Adapter requires js-controller >= 6.0.11 and admin >= 7.6.17 now
