@@ -93,3 +93,10 @@ Somfy IO devices use the _io-homecontrol_ radio protocol. The open-source projec
   * The identity of an existing Tahoma installation can be duplicated, so both can run in parallel. This makes switching over much more seamless.
 * The protocol is largely documented already, but the library and firmware are still work in progress, so expect some tinkering.
 * It is not related to this adapter and there is no ioBroker integration for it yet.
+
+A second open-source project, [home_io_control](https://github.com/laberning/home_io_control), builds on the same idea as a ready-to-flash [ESPHome](https://esphome.io/) component for ESP32 boards with an 868 MHz LoRa radio (SX1276, SX1262 or LR1121).
+* Covers, lights and switches, heaters and more are supported, with the state reported by the device itself. Its [device matrix](https://github.com/laberning/home_io_control/blob/main/docs/supported-devices.md#device-matrix) lists which devices have been tested, e.g. the _Izymo io on/off receiver_ and _Izymo IO dimmer_.
+* Presses of linked io wall switches and remotes, and wind or rain sensor triggers, keep the state up to date.
+* Devices can be paired directly, or the key of an existing TaHoma can be taken over, so both can run in parallel.
+* ioBroker can use it over MQTT (see [Using the hub over MQTT](https://github.com/laberning/home_io_control/blob/main/docs/mqtt.md)), there is no dedicated adapter.
+* It is not related to this adapter and still a young project, so expect some tinkering here as well.
