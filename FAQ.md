@@ -98,5 +98,5 @@ A second open-source project, [home_io_control](https://github.com/laberning/hom
 * Covers, lights and switches, heaters and more are supported, with the state reported by the device itself. Its [device matrix](https://github.com/laberning/home_io_control/blob/main/docs/supported-devices.md#device-matrix) lists which devices have been tested, e.g. the _Izymo io on/off receiver_ and _Izymo IO dimmer_.
 * Presses of linked io wall switches and remotes, and wind or rain sensor triggers, keep the state up to date.
 * Devices can be paired directly, or the key of an existing TaHoma can be taken over, so both can run in parallel.
-* ioBroker can use it over MQTT (see [Using the hub over MQTT](https://github.com/laberning/home_io_control/blob/main/docs/mqtt.md)), there is no dedicated adapter.
+* In ioBroker it can be integrated with the [ESPHome adapter](https://github.com/DrozmotiX/ioBroker.esphome), which supports covers, lights, switches, locks, climate devices and buttons via the ESPHome native API. Alternatively the hub can be used over MQTT (see [Using the hub over MQTT](https://github.com/laberning/home_io_control/blob/main/docs/mqtt.md)).
 * It is not related to this adapter and still a young project, so expect some tinkering here as well.
