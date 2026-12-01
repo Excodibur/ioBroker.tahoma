@@ -1,7 +1,7 @@
 'use strict';
 
 const sinon = require('sinon');
-const sinonChai = require('sinon-chai').default;
+const sinonChai = require('sinon-chai');
 const proxyquire = require('proxyquire').noCallThru();
 const { expect, use } = require('chai');
 

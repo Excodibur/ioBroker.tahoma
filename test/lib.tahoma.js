@@ -1,7 +1,7 @@
 'use strict';
 
 const sinon = require('sinon');
-const sinonChai = require('sinon-chai').default;
+const sinonChai = require('sinon-chai');
 const { expect, use } = require('chai');
 const { Tahoma } = require('../lib/tahoma');
 
