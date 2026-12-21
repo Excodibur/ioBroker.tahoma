@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "tahoma",
-    "version": "0.13.0",
+    "version": "0.13.1",
     "news": {
+      "0.13.1": {
+        "en": "Fixed: \"Connection to Tahoma lost: Error: socket hang up\" every minute and the event listener being registered again each time, since 0.12.0 (#504)",
+        "de": "Behoben: „Connection to Tahoma lost: Error: socket hang up“ jede Minute, wobei der Event-Listener jedes Mal neu registriert wurde, seit 0.12.0 (#504)",
+        "ru": "Исправлено: «Connection to Tahoma lost: Error: socket hang up» каждую минуту, и обработчик событий каждый раз регистрировался заново, начиная с 0.12.0 (#504)",
+        "pt": "Corrigido: “Connection to Tahoma lost: Error: socket hang up” a cada minuto e o listener de eventos registrado novamente a cada vez, desde a 0.12.0 (#504)",
+        "nl": "Opgelost: „Verbinding met Tahoma is verbroken: Fout: socket hang up” elke minuut en de luisteraar van de gebeurtenis werd elke keer opnieuw geregistreerd, sinds 0.12.0 (#504)",
+        "fr": "Corrigé : « Connection to Tahoma lost: Error: socket hang up » toutes les minutes et l'écouteur d'événements réenregistré à chaque fois, depuis la 0.12.0 (#504)",
+        "it": "Risolto: «Connection to Tahoma lost: Error: socket hang up» ogni minuto e l'event listener registrato di nuovo ogni volta, dalla 0.12.0 (#504)",
+        "es": "Corregido: «Connection to Tahoma lost: Error: socket hang up» cada minuto y el listener de eventos registrado de nuevo cada vez, desde la 0.12.0 (#504)",
+        "pl": "Naprawiono: „Połączenie z Tahoma utracone: Error: socket hang up” co minutę, a słuchacz zdarzeń był rejestrowany ponownie za każdym razem, od 0.12.0 (#504)",
+        "uk": "Виправлено: «Connection to Tahoma lost: Error: socket hang up» щохвилини, а обробник подій щоразу реєструвався знову, починаючи з 0.12.0 (#504)",
+        "zh-cn": "修复：自 0.12.0 起每分钟出现 “Connection to Tahoma lost: Error: socket hang up”，且每次都会重新注册事件监听器 (#504)"
+      },
       "0.13.0": {
         "en": "Adapter requires admin >= 7.6.20 now\nRemoved the outdated admin UI files. The settings were already shown with jsonConfig\nLocal API token and gateway PIN are now protected from other adapters (`protectedNative`)\nLocal API token and gateway PIN are now stored encrypted. Existing values are encrypted on the first start\nFixed: The local API token was written to the log\nReplaced the deprecated `request` package with Node.js' own HTTP client",
         "de": "Adapter benötigt jetzt admin >= 7.6.20\nVeraltete Admin-UI-Dateien entfernt. Die Settings waren schon in JSONConfig\nLokales API-Token und Gateway-PIN sind nun vor anderen Adaptern geschützt (`ProtectedNative`)\nLokaler API-Token und Gateway-PIN sind nun verschlüsselt. Bestehende Werte sind beim ersten Start verschlüsselt\nBehoben: Das lokale API-Token kam ins Log\nErsetzte das veraltete Paket „request“ durch Node.js-eigenen HTTP-Client",
@@ -80,19 +93,6 @@
         "pl": "Współredaktor: Improved core:MovingState. Odwraca się do niewidomych.",
         "uk": "Виправлено: Покращено ядро:MovingState. Чи слід відобразити рухомі жалюзі прямо зараз.",
         "zh-cn": "固定:改进核心:Moving State。 如果反映现在正确的态度。."
-      },
-      "0.10.1": {
-        "en": "Fixed: Clear bearer token, if connection to local API fails, so new one can be fetched.",
-        "de": "Behoben: Klares Trager-Token, wenn die Verbindung mit der lokalen API ausfällt, so kann neu eingeholt werden.",
-        "ru": "Исправлено: Ясный токен медведя, если подключение к местному API не работает, так что новый можно забрать.",
-        "pt": "Corrigido: Token de portador claro, se a conexão com a API local falhar, então novo pode ser buscado.",
-        "nl": "Duidelijk draaggebruik, als de connectie met de lokale API faalt, kan er nieuwe worden opgehaald.",
-        "fr": "Correction : Un jeton d'ours clair, si la connexion à l'API locale échoue, donc un nouveau peut être fétiché.",
-        "it": "Risolto: Token chiaro del portatore, se la connessione all'API locale fallisce, in modo nuovo può essere catturato.",
-        "es": "Fijo: Borrar token del portador, si la conexión a la API local falla, por lo que se puede buscar uno nuevo.",
-        "pl": "Fixed: Clear bearer token, jeśli połączenia z lokalnym API nie powiodą się, to może zostać przyciągnięta nowa.",
-        "uk": "Виправлено: Чистий токени ведмедя, якщо підключення до локального API не виходить, так що новий може бути позапланшений.",
-        "zh-cn": "固定:如果与当地的消费者权利计划失败有关,那么新的人可以被搁置。."
       }
     },
     "titleLang": {

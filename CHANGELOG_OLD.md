@@ -1,4 +1,7 @@
 # Older changes
+## 0.10.3 (2024-01-29)
+- Fixed: Some crashed caused by event-updates were fixed with a workaround.
+
 ## 0.10.2 (2023-03-25)
 - Fixed: Improved core:MovingState. Should reflect moving blinds correctly now.
 
