@@ -120,6 +120,67 @@ describe('lib/httpClient', () => {
         expect(received[0].socket).to.equal(received[1].socket);
     });
 
+    describe('connection closed by the server when reused (#504)', () => {
+        it('sends the request again on a new connection', async () => {
+            const client = createClient();
+            await call(client, 'get', { url: `${baseUrl}setup` });
+
+            // close the reused connection without answering, like the box closing it at the same moment
+            respond = (req, res) => {
+                if (req.socket === received[0].socket) {
+                    req.socket.destroy();
+                    return;
+                }
+                res.setHeader('Content-Type', 'application/json');
+                res.end(JSON.stringify({ ok: true }));
+            };
+            const { error, body } = await call(client, 'post', { url: `${baseUrl}events/1/fetch`, json: {} });
+
+            expect(error).to.equal(null);
+            expect(body).to.deep.equal({ ok: true });
+            expect(received).to.have.length(3);
+            expect(received[1].socket).to.equal(received[0].socket);
+            expect(received[2].socket).to.not.equal(received[0].socket);
+            expect(received[2].body).to.equal('{}');
+        });
+
+        it('does not send the request again on a new connection', async () => {
+            const client = createClient();
+            respond = req => req.socket.destroy();
+            const { error, response } = await call(client, 'get', { url: `${baseUrl}setup` });
+
+            expect(error).to.be.an('error');
+            expect(error.code).to.equal('ECONNRESET');
+            expect(response).to.equal(undefined);
+            expect(received).to.have.length(1);
+        });
+
+        it('gives up when the server keeps closing reused connections', async () => {
+            const client = createClient();
+            // fill the pool with five idle connections
+            await Promise.all([1, 2, 3, 4, 5].map(() => call(client, 'get', { url: `${baseUrl}setup` })));
+            const pooled = new Set(received.map(request => request.socket));
+            expect(pooled.size).to.equal(5);
+            received = [];
+
+            respond = req => req.socket.destroy();
+            const { error } = await call(client, 'get', { url: `${baseUrl}setup` });
+
+            // first attempt and three resends, each on another pooled connection
+            expect(error).to.be.an('error');
+            expect(error.code).to.equal('ECONNRESET');
+            expect(received).to.have.length(4);
+            expect(received.every(request => pooled.has(request.socket))).to.equal(true);
+        });
+
+        it('closes idle connections after a few seconds', () => {
+            const client = createClient({ rejectUnauthorized: false });
+
+            expect(client.agents['http:'].options.timeout).to.equal(5000);
+            expect(client.agents['https:'].options.timeout).to.equal(5000);
+        });
+    });
+
     it('follows redirects of GET requests', async () => {
         respond = (req, res) => {
             if (req.url === '/old/setup') {
