@@ -10,7 +10,7 @@
     "localip": "Lokale IP (facultatief. In plaats van het oplossen van doos via DNS)",
     "login attempts": "inlogpogingen",
     "on save adapter restarts with new config immediately": "on save adapter wordt onmiddellijk opnieuw gestart met de nieuwe configuratie",
-    "password": "wachtwoord",
+    "password": "Wachtwoord",
     "pollinterval": "polling-interval",
     "username": "Gebruikersnaam"
 }
