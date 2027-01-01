@@ -10,7 +10,7 @@
     "localip": "IP local (Opcional. En lugar de resolver la caja vía DNS)",
     "login attempts": "intentos de acceso",
     "on save adapter restarts with new config immediately": "al guardar el adaptador se reinicia con la nueva configuración inmediatamente",
-    "password": "contraseña",
+    "password": "Contraseña",
     "pollinterval": "intervalo de votación",
     "username": "Nombre de usuario"
 }
